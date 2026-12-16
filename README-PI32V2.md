@@ -1,9 +1,9 @@
 # pi32v2-rust
 
-Rust 1.100.0 with a proof-of-concept port to **pi32v2**, the CPU core of JieLi's AC79 chips (the AC791N in the
+Rust 1.100.1 with a proof-of-concept port to **pi32v2**, the CPU core of JieLi's AC79 chips (the AC791N in the
 M-VAVE FM-1 and SMK-37 Pro). Unofficial; not affiliated with the Rust project, JieLi or M-VAVE.
 
-This branch is the release tag `1.100.0` with the pi32v2 port on top:
+This branch is the release tag `1.100.1` with the pi32v2 port on top:
 
 - `compiler/rustc_llvm`: pi32v2 among the LLVM targets rustc initializes;
 - `compiler/rustc_target/src/callconv/pi32v2.rs`: the C calling convention, as clang lowers it for the target
@@ -46,7 +46,7 @@ cp bootstrap.pi32v2.toml bootstrap.toml     # set llvm-config in it
 RUSTC_BOOTSTRAP=1 RUSTC=build/host/stage1/bin/rustc cargo build --release --target pi32v2-unknown-none -Zbuild-std=core
 ```
 
-A tag `pi32v2-<Rust version>-<n>` (`pi32v2-1.100.0-1`) makes GitHub Actions build a package for Linux (x64, arm64),
+A tag `pi32v2-<Rust version>-<n>` (`pi32v2-1.100.1-1`) makes GitHub Actions build a package for Linux (x64, arm64),
 Windows (x64) and macOS (arm64, x64) and publish them as a release: rustc and rustdoc, the computer's own standard
 library, `core` and `alloc` built for pi32v2, and the libraries' sources for `-Zbuild-std`
 (`.github/workflows/pi32v2-release.yml`, which names the pi32v2 LLVM toolchain release it builds on, and
