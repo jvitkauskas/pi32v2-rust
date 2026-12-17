@@ -15,7 +15,7 @@ permissions:
 env:
   # The pi32v2 LLVM toolchain release (jvitkauskas/pi32v2-llvm) that rustc is built on: its sources for rustc's
   # code generator, and its package to link the checks' pi32v2 programs with
-  PI32V2_LLVM_RELEASE: pi32v2-23.1.7-4
+  PI32V2_LLVM_RELEASE: pi32v2-23.1.8-1
 
 jobs:
   build:

@@ -27,7 +27,7 @@ This branch is the release tag `1.100.1` with the pi32v2 port on top:
   `_BitInt(128)`.
 
 The code generator is LLVM's PI32V2 target from [jvitkauskas/pi32v2-llvm](https://github.com/jvitkauskas/pi32v2-llvm)
-(LLVM 23.1.7, release `pi32v2-23.1.7-4`, the latest): rustc is built against that LLVM (`bootstrap.pi32v2.toml`), not
+(LLVM 23.1.8, release `pi32v2-23.1.8-1`, the latest): rustc is built against that LLVM (`bootstrap.pi32v2.toml`), not
 against its own `src/llvm-project`, which this build does not need. Releases before `pi32v2-23.1.7-1` miscompile some
 64-bit code (a register pair spilled and reloaded, the flags of a pair shifted by a constant). From release
 `pi32v2-23.1.6-1` on, a panic with `-Cpanic=immediate-abort` is a trap instruction rather than a call to `abort()`, C's `__int128`

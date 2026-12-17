@@ -12,7 +12,7 @@ JieLi's pi32v2, the CPU of the AC79 chips (such as the AC791N in M-VAVE's FM-1 a
 
 The code generator is the PI32V2 target of the [pi32v2-llvm](https://github.com/jvitkauskas/pi32v2-llvm) fork of
 LLVM, which upstream LLVM doesn't have: build rustc against that LLVM (`llvm-config` in `bootstrap.toml`), not against
-its own `src/llvm-project`. Its `pi32v2` branch is LLVM 23.1.7; use the latest release, `pi32v2-23.1.7-4`, as earlier
+its own `src/llvm-project`. Its `pi32v2` branch is LLVM 23.1.8; use the latest release, `pi32v2-23.1.8-1`, as earlier
 ones than `pi32v2-23.1.7-1` miscompile some 64-bit code (a register pair spilled and reloaded, the flags of a pair
 shifted by a constant). What this page says about traps, `__int128`, the `ac791n` warnings and reassembling
 `--emit=asm` output needs release `pi32v2-23.1.6-1` or later.
