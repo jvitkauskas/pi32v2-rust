@@ -2,7 +2,7 @@
 //@ assembly-output: emit-asm
 //
 //@ revisions: PI32V2
-//@ [PI32V2] compile-flags: -Copt-level=3 --target=pi32v2-unknown-none
+//@ [PI32V2] compile-flags: -Copt-level=3 --target=pi32v2-unknown-none -Cforce-unwind-tables=no
 //@ [PI32V2] needs-llvm-components: pi32v2
 #![feature(c_variadic, c_variadic_experimental_arch, no_core, lang_items, intrinsics, rustc_attrs)]
 #![no_core]

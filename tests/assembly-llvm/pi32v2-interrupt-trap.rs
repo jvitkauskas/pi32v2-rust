@@ -1,6 +1,6 @@
 //@ add-minicore
 //@ assembly-output: emit-asm
-//@ compile-flags: --target pi32v2-unknown-none -Copt-level=2
+//@ compile-flags: --target pi32v2-unknown-none -Copt-level=2 -Cforce-unwind-tables=no
 //@ needs-llvm-components: pi32v2
 
 // An interrupt handler returns with rti and saves psr and reti; a trap is btbclr (an illegal
