@@ -21,6 +21,8 @@ This branch is the release tag `1.100.1` with the pi32v2 port on top:
   compares it with clang's code), for defining one with `#![feature(c_variadic_experimental_arch)]`;
 - compare-and-swap and the other read-modify-write atomics, up to 32 bits: calls to the `__sync_*` functions of the
   pi32v2 LLVM toolchain's runtime library (`libclang_rt.builtins.a`), which a program that uses them links;
+- `sqrt` of an `f32` (`core::f32::math::sqrt`, and the C symbol `sqrtf`) with the CPU's CORDIC instruction, `copex`,
+  exact as before; the CPU has no square root instruction;
 - empty struct arguments passed as clang passes them (by reference to a copy), not left out; a C-ABI function
   returning a zero-sized struct, which clang returns through a hidden pointer and rustc can't yet, is a compile
   error (naked functions excepted). `i128` goes in words, as LLVM's runtime calls take it, not as clang's
@@ -55,8 +57,8 @@ library, `core` and `alloc` built for pi32v2, and the libraries' sources for `-Z
 Tested on an FM-1 and an SMK-37 (from RAM, through [m-apps](https://github.com/jvitkauskas/m-apps)): a Rust TIMER5
 handler, `extern "pi32v2-interrupt"`, at 10 kHz over a computation that came out the same with and without it; `icfg`
 and `csync` through `asm!`; a bounds-check failure ending in the CPU exception; compare-and-swap, swap, fetch-add,
-min/max and `AtomicBool` operations through the toolchain's `__sync_*` functions; and `u128` passed between Rust and
-C's `__int128` in both directions. Tests:
+min/max and `AtomicBool` operations through the toolchain's `__sync_*` functions; `u128` passed between Rust and
+C's `__int128` in both directions; and `sqrt` of an `f32` for every significand. Tests:
 `tests/assembly-llvm/asm/pi32v2-types.rs`, `tests/codegen-llvm/asm/pi32v2-clobbers.rs`,
 `tests/codegen-llvm/pi32v2-interrupt.rs`, `tests/assembly-llvm/pi32v2-interrupt-trap.rs`, `tests/ui/asm/pi32v2/`,
 `tests/ui/feature-gates/feature-gate-abi-pi32v2-interrupt.rs`.

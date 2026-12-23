@@ -63,6 +63,10 @@ cfg_select_nofmt! {
         #[cfg(target_feature = "f")]
         pub use loongarch::sqrtf;
     }
+    target_arch = "pi32v2" => {
+        mod pi32v2;
+        pub use pi32v2::sqrtf;
+    }
     _ => {}
 }
 
