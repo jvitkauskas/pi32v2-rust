@@ -1024,6 +1024,8 @@ static AVR_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     // tidy-alphabetical-end
 ];
 
+const PI32V2_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[("copex", Stable, &[])];
+
 const XTENSA_FEATURES: &[(&str, Stability, ImpliedFeatures)] = &[
     ("bool", Unstable(sym::xtensa_target_feature), &[]),
     ("fp", Unstable(sym::xtensa_target_feature), &["bool", "coprocessor"]),
@@ -1080,6 +1082,7 @@ pub fn all_rust_features() -> impl Iterator<Item = (&'static str, Stability)> {
         .chain(SPARC_FEATURES)
         .chain(M68K_FEATURES)
         .chain(AVR_FEATURES)
+        .chain(PI32V2_FEATURES)
         .cloned()
         .map(|(f, s, _)| (f, s))
 }
@@ -1112,6 +1115,7 @@ pub fn feature_to_arch_names(feature: &str) -> Vec<&'static str> {
     check_arch_feats!("sparc", SPARC_FEATURES);
     check_arch_feats!("m68k", M68K_FEATURES);
     check_arch_feats!("avr", AVR_FEATURES);
+    check_arch_feats!("pi32v2", PI32V2_FEATURES);
     arches.sort();
     arches.dedup();
     arches
@@ -1194,8 +1198,9 @@ impl Target {
             Arch::Sparc | Arch::Sparc64 => SPARC_FEATURES,
             Arch::M68k => M68K_FEATURES,
             Arch::Avr => AVR_FEATURES,
+            Arch::Pi32v2 => PI32V2_FEATURES,
             Arch::Xtensa => XTENSA_FEATURES,
-            Arch::AmdGpu | Arch::Msp430 | Arch::Pi32v2 | Arch::SpirV | Arch::Other(_) => &[],
+            Arch::AmdGpu | Arch::Msp430 | Arch::SpirV | Arch::Other(_) => &[],
         }
     }
 

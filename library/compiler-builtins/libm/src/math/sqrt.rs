@@ -17,7 +17,7 @@ pub fn sqrtf16(x: f16) -> f16 {
 /// The square root of `x` (f32).
 #[cfg_attr(assert_no_panic, no_panic::no_panic)]
 // (into the exported symbol: arch/pi32v2.rs)
-#[cfg_attr(target_arch = "pi32v2", inline(always))]
+#[cfg_attr(all(target_arch = "pi32v2", target_feature = "copex"), inline(always))]
 pub fn sqrtf(x: f32) -> f32 {
     select_implementation! {
         name: sqrtf,
@@ -26,7 +26,7 @@ pub fn sqrtf(x: f32) -> f32 {
             all(target_arch = "arm", target_abi_eabihf, target_feature = "vfp2sp"),
             all(target_arch = "wasm32", intrinsics_enabled),
             all(any(target_arch = "loongarch32", target_arch = "loongarch64"), target_feature = "f"),
-            target_arch = "pi32v2",
+            all(target_arch = "pi32v2", target_feature = "copex"),
             target_feature = "sse2"
         ),
         args: x,
