@@ -63,7 +63,7 @@ cfg_select_nofmt! {
         #[cfg(target_feature = "f")]
         pub use loongarch::sqrtf;
     }
-    target_arch = "pi32v2" => {
+    all(target_arch = "pi32v2", target_feature = "copex") => {
         mod pi32v2;
         pub use pi32v2::sqrtf;
     }
